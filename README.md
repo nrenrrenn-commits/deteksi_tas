@@ -1,571 +1,606 @@
-<div align="center">
+# SISTEM DETEKSI TAS MENGGUNAKAN YOLO26
+## 1. Apa Itu Proyek?
 
-# YOLO26 Studio
+Sistem Deteksi Tas Menggunakan YOLO26 merupakan proyek kecerdasan buatan (Artificial Intelligence) dan Computer Vision yang bertujuan untuk mendeteksi serta mengenali objek tas secara otomatis melalui gambar atau video.
 
-**A browser-based YOLO26 development starter — build, test, and share computer-vision projects.**
+Proyek ini menggunakan algoritma YOLO26 sebagai model deteksi objek. Model dilatih menggunakan dataset gambar yang berisi berbagai jenis tas sehingga dapat mengenali dan menentukan lokasi objek tas pada gambar atau video.
 
+Sistem ini juga dilengkapi dengan website sebagai antarmuka pengguna untuk memudahkan proses deteksi. Pengguna dapat mengunggah gambar dan melihat hasil deteksi secara langsung melalui website.
 
-<p>
-  <img alt="YOLO26" src="https://img.shields.io/badge/YOLO26-Computer%20Vision-111827?style=flat-square">
-  <img alt="ONNX" src="https://img.shields.io/badge/Model-ONNX-00599C?style=flat-square">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=111827">
-  <img alt="WebGPU" src="https://img.shields.io/badge/Acceleration-WebGPU-7C3AED?style=flat-square">
-  <img alt="WebAssembly" src="https://img.shields.io/badge/Fallback-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white">
-  <img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square">
-</p>
+Backpack Detection AI Template | Roboflow
 
-<p><em>Static site · Client-side inference · Responsive UI · No application backend</em></p>
+Bounding Box Annotation | Axximum
 
-</div>
-<p align="center">
-  <a href="#english"><img alt="Read in English" src="https://img.shields.io/badge/READ-ENGLISH-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
-  <a href="#bahasa-indonesia"><img alt="Baca dalam Bahasa Indonesia" src="https://img.shields.io/badge/BACA-BAHASA%20INDONESIA-DC2626?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
-</p>
+Pre-Trained Object Detection with YOLO · Andrew Kruger, PhD
 
----
+## 2. Tujuan Proyek
 
-<a id="english"></a>
+Tujuan dari proyek ini adalah:
 
-## 🇬🇧 English
+1. Mengembangkan sistem deteksi objek tas menggunakan algoritma YOLO26.
+2. Mengimplementasikan teknologi Computer Vision untuk mengenali objek tas secara otomatis.
+3. Mengklasifikasikan beberapa jenis tas berdasarkan kategori yang telah ditentukan.
+4. Menampilkan lokasi objek tas menggunakan bounding box.
+5. Menampilkan tingkat kepercayaan model (confidence score) terhadap hasil deteksi.
+6. Membuat website yang mudah digunakan untuk melakukan deteksi tas.
+7. Mempelajari penerapan teknologi Deep Learning dalam pengolahan citra digital.
 
----
+## 3. Kategori Deteksi
 
-## What is YOLO26 Studio?
+Sistem dapat dikembangkan untuk mendeteksi beberapa kategori tas.
 
-YOLO26 Studio is a starter project for learning and building browser-based computer-vision applications with **Ultralytics YOLO26**. It provides a ready-to-customize interface, an ONNX model loading workflow, webcam inference, and image testing.
+Яндекс Маркет
 
-Inference runs in the visitor's browser. This project does not require a Python server, an API endpoint, or a dedicated inference backend. The browser downloads the model and runtime assets, then processes the selected camera frames or images locally.
+1. Backpack (Tas Ransel)
 
-> **Who is this for?** Students, educators, and developers who want a practical starting point for experimenting with object detection and extending it into their own computer-vision projects.
+Tas yang digunakan di punggung dan memiliki dua tali.
 
-## Technology stack
+pink women's stylish bag of rectangular shapes
 
-| Technology | What it does in this project |
-|---|---|
-| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Computer-vision model family used for inference |
-| [`@ultralytics/yolo`](https://github.com/ultralytics/inference/tree/main/web) | Browser API for loading models, running predictions, and drawing annotations |
-| [ONNX](https://onnx.ai/) | Model format loaded by the browser inference runtime |
-| WebGPU | Hardware-accelerated inference when supported by the browser and device |
-| WebAssembly (WASM) / CPU | Compatibility fallback when WebGPU is unavailable |
-| HTML, CSS, JavaScript | Application structure, styling, and interaction |
-| GitHub Pages + GitHub Actions | Static hosting and automatic deployment |
+2. Handbag (Tas Tangan)
 
-## Features
+Tas yang umumnya dibawa menggunakan tangan atau lengan.
 
-| Feature | Description |
-|---|---|
-| Webcam inference | Run predictions on a live camera stream |
-| Camera selection | Choose the front or back camera on supported devices |
-| Image testing | Select an image from your device and run one prediction |
-| ONNX model picker | Load a different `.onnx` file for the current browser session |
-| Confidence threshold | Adjust the minimum confidence used for predictions |
-| Visual annotations | Draw bounding boxes, class names, and confidence scores |
-| Detection panel | Review detected classes and their confidence values |
-| Performance indicators | Show inference time and approximate live FPS |
-| Responsive interface | Adapt the workspace to desktop, tablet, and mobile screens |
-| Static deployment | Publish the project with GitHub Pages and the included Actions workflow |
+How To Keep Handbag On Shoulder: Effortless Tips For A Slip-Free Style
 
-The current interface is primarily arranged around **object detection**. The browser library supports additional Ultralytics tasks, but task-specific result panels or visualizations may need extra UI code.
+3. Shoulder Bag (Tas Selempang Bahu)
 
----
+Tas yang digunakan dengan tali pada bagian bahu.
 
-## Getting started
+Black travel suitcase
 
-### 1. Create your own repository
+4. Suitcase (Koper)
 
-There are two common ways to start. Choose the one that matches how you plan to work:
+Tas berukuran besar untuk membawa barang saat bepergian.
 
-| Method | Use it when… | Steps |
-|---|---|---|
-| **Use this template** (recommended for assignments) | You want an independent project based on this starter | Open the repository on GitHub → select **Use this template** → **Create a new repository** → choose your repository name and owner |
-| **Fork** | You want a copy linked to the original repository, or you may contribute improvements back | Open the repository on GitHub → select **Fork** → choose your account and create the fork |
+Catatan: Kategori tersebut merupakan contoh rancangan kelas deteksi. Kategori sebenarnya harus disesuaikan dengan dataset yang digunakan untuk training.
 
-After creating the repository, clone **your own repository** to your computer:
+## 4. Fitur Utama
 
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
+Beberapa fitur utama yang dapat diterapkan dalam sistem:
 
-Replace the placeholders with your GitHub username and repository name. You can also edit files directly in the GitHub web interface, but a local clone is more convenient for development.
+- Upload Image: Pengguna dapat mengunggah gambar untuk dideteksi.
+- Object Detection: Sistem mendeteksi objek tas secara otomatis.
+- Classification: Sistem mengidentifikasi jenis tas berdasarkan kategori model.
+- Bounding Box: Menampilkan kotak pada objek tas yang berhasil dideteksi.
+- Confidence Score: Menampilkan tingkat keyakinan model terhadap hasil deteksi.
+- Detection Result: Menampilkan hasil deteksi berupa nama kelas dan jumlah objek.
+- User-Friendly Interface: Website dirancang agar mudah digunakan.
+- Real-Time Detection: Mendukung deteksi melalui kamera atau video jika fitur tersebut diimplementasikan.
 
-### 2. Add the YOLO26 ONNX model
+## 5. Teknologi yang Digunakan
 
-The application expects the default model at this path:
+Berikut teknologi yang dapat digunakan untuk membangun proyek ini.
 
-```text
-models/yolo26n.onnx
-```
+| Teknologi | Fungsi |
+| --- | --- |
+| Python | Bahasa pemrograman utama |
+| YOLO26 | Algoritma deteksi objek |
+| PyTorch | Framework Deep Learning |
+| OpenCV | Pengolahan gambar dan video |
+| Ultralytics | Pengelolaan model YOLO jika versi yang digunakan mendukungnya |
+| Flask | Backend website |
+| HTML | Struktur halaman website |
+| CSS | Desain tampilan website |
+| JavaScript | Interaksi website |
+| NumPy | Pengolahan data numerik |
+| Roboflow | Pengelolaan dan anotasi dataset (opsional) |
 
-Create the `models/` directory if it does not exist, then place the model inside it.
+10 Best AI Coding Languages in 2025: Python, Julia, Java & More
 
-**Community-hosted download:** [YOLO26n ONNX — download model](https://huggingface.co/prithivMLmods/YOLO26-ONNX/resolve/main/yolo26n/yolo26n.onnx)
+Open Ecosystem
 
-The link points to a community-hosted copy, not a download hosted on the official Ultralytics domain. Check its source and checksum before using or redistributing it. The SHA-256 value published for this mirror is:
+【机器学习】图像处理与深度学习利器：OpenCV实战攻略全面解析-腾讯云开发者社区-腾讯云
 
-```text
-00e2d1062178fca312fee35cf5fc9b9c783b3e5c9675d48b84929f69ee391807
-```
+## 6. Alur Kerja Proyek
 
-Verify the downloaded file if you use this mirror:
+Alur kerja proyek terdiri dari beberapa tahapan berikut:
 
-```bash
-sha256sum models/yolo26n.onnx
-```
+1. Dataset Collection
 
-On Windows PowerShell or Command Prompt:
+Mengumpulkan gambar berbagai jenis tas.
 
-```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
-```
+2\. Data Annotation
 
-The expected filename is **`yolo26n.onnx`**. The `n` means *nano*, the lightweight model size. Ultralytics also provides `s`, `m`, `l`, and `x` model sizes. A different size or task variant may need more memory and can have different performance characteristics.
+Memberikan label dan bounding box pada objek tas.
 
-<details>
-<summary><strong>Prefer to export the model yourself?</strong></summary>
+3\. Data Preprocessing
 
-This is the reproducible option: download/use the official YOLO26n checkpoint and export it with Ultralytics.
+Mengatur ukuran gambar dan membagi dataset.
 
-Install or upgrade the Python package:
+4\. Model Training
 
-```bash
-python -m pip install --upgrade ultralytics
-```
+Melatih model YOLO26 menggunakan dataset.
 
-Export the checkpoint:
+5\. Model Evaluation
+
+Mengevaluasi performa model menggunakan metrik evaluasi.
+
+6\. Model Deployment
+
+Mengintegrasikan model ke dalam backend website.
+
+7\. Detection Result
+
+Menampilkan hasil deteksi kepada pengguna.
+
+## 7\. Dataset dan Pengaturan Training
+
+### A. Dataset
+
+Dataset merupakan kumpulan gambar yang digunakan untuk melatih model agar mampu mengenali objek tas.
+
+Dataset dapat diperoleh dari:
+
+- Roboflow Universe.
+- Kaggle.
+- Pengambilan gambar secara mandiri.
+- Dataset publik yang memiliki lisensi sesuai kebutuhan.
+
+Dataset harus memiliki anotasi berupa bounding box dan label kelas.
+
+### B. Pembagian Dataset
+
+Contoh pembagian dataset:
+
+| Dataset | Persentase | Fungsi |
+| --- | --- | --- |
+| Training | 70% | Melatih model |
+| Validation | 20% | Memantau performa model |
+| Testing | 10% | Menguji model setelah training |
+
+### C. Pengaturan Training
+
+Contoh konfigurasi awal training:
+
+| Parameter | Nilai Contoh |
+| --- | --- |
+| Model | YOLO26n |
+| Epochs | 100 |
+| Image Size | 640 × 640 |
+| Batch Size | 16 |
+| Optimizer | Sesuai konfigurasi model |
+| Learning Rate | Sesuai konfigurasi model |
+| Dataset Format | YOLO |
+| Device | GPU / CPU |
+
+Contoh kode training Python:
+
+python
 
 ```python
 from ultralytics import YOLO
 
+# Load model YOLO26
 model = YOLO("yolo26n.pt")
-model.export(format="onnx")
+
+# Training model
+results = model.train(
+    data="data.yaml",
+    epochs=100,
+    imgsz=640,
+    batch=16
+)
 ```
 
-Move the generated `yolo26n.onnx` file into the repository's `models/` directory. For the current browser inference package, use a compatible Ultralytics export; its documentation specifies **Ultralytics 8.4.142 or newer** for metadata expected by the browser runtime.
+Catatan: Nama bobot dan dukungan YOLO26 harus disesuaikan dengan versi paket Ultralytics yang digunakan. Konfigurasi di atas merupakan contoh, bukan hasil training aktual.
 
-Official references:
+## 8\. Hasil Evaluasi Model
 
-- [YOLO26 model documentation](https://docs.ultralytics.com/models/yolo26/)
-- [ONNX export documentation](https://docs.ultralytics.com/integrations/onnx)
-- [Ultralytics browser inference documentation](https://github.com/ultralytics/inference/tree/main/web)
+Evaluasi dilakukan untuk mengetahui kemampuan model dalam mendeteksi objek tas secara akurat.
 
-</details>
+Contoh tabel hasil evaluasi yang dapat digunakan dalam laporan:
 
-### 3. Run the project locally
+| Metrik | Contoh Hasil |
+| --- | --- |
+| Precision | 92% |
+| Recall | 89% |
+| mAP@50 | 94% |
+| mAP@50-95 | 78% |
+| Accuracy | Tidak wajib digunakan |
 
-Camera access requires a secure context: use **`localhost`** or **HTTPS**. Opening `index.html` directly with a `file://` URL may prevent the browser from granting camera access or loading modules correctly.
+Data ilustrasi Angka di atas hanya contoh format penyajian hasil. Ganti dengan hasil evaluasi dari training dan testing yang sebenarnya.
 
-With Python installed, run this from the project directory:
+### Pengertian Metrik Evaluasi
 
-```bash
-python -m http.server 8000
-```
+- Precision: Mengukur seberapa banyak prediksi positif model yang benar dibandingkan seluruh prediksi positif.
+- Recall: Mengukur kemampuan model menemukan seluruh objek yang benar-benar ada.
+- mAP@50: Mengukur rata-rata performa deteksi pada ambang IoU 0,50.
+- mAP@50-95: Mengukur rata-rata performa deteksi pada berbagai ambang IoU dari 0,50 hingga 0,95.
+- Accuracy: Persentase prediksi yang benar dari seluruh prediksi. Metrik ini bukan metrik utama standar untuk evaluasi object detection.
 
-Open the local address in your browser:
+## 9\. Implementasi Website
 
-<http://localhost:8000>
+Website digunakan sebagai media interaksi antara pengguna dengan model YOLO26.
 
-You can also use a local development server extension in your code editor, such as Live Server in Visual Studio Code.
+GoogleのUI生成AIツール「Stitch」を試してみた | DevelopersIO
 
-### 4. Publish with GitHub Pages
+Building a Real-Time Object Detection and Tracking App with YOLOv8 and Streamlit: Part 2 | by Rampal Punia | Medium
 
-The repository already includes this workflow:
+Aircraft Detection with YOLOv8 | Faisal Durbaa
+
+### Halaman Website
+
+1. Home Page: Halaman utama yang menjelaskan sistem deteksi tas.
+2. Detection Page: Halaman untuk mengunggah gambar.
+3. Result Page: Halaman untuk menampilkan hasil deteksi.
+4. About Page: Halaman informasi mengenai proyek.
+
+### Proses Implementasi
+
+- Backend menggunakan Flask untuk menerima gambar dari pengguna.
+- Model YOLO26 memproses gambar yang diunggah.
+- OpenCV digunakan untuk membantu pengolahan gambar.
+- Hasil deteksi dikirim kembali ke frontend.
+- Website menampilkan gambar beserta bounding box dan confidence score.
+
+## 10\. Struktur Proyek
+
+Contoh struktur folder proyek:
+
+text
 
 ```text
-.github/workflows/pages.yml
-```
-
-Follow these steps in **your own repository**:
-
-1. Make sure `models/yolo26n.onnx` is present and the project files are committed.
-2. Push your changes to the `main` branch.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. Open the **Actions** tab and check the **Deploy static site to GitHub Pages** workflow.
-6. When the deployment succeeds, open the Pages URL shown in the workflow summary or in **Settings → Pages**.
-
-Your site URL will usually look like this:
-
-```text
-https://<your-username>.github.io/<your-repository>/
-```
-
-This is a static website. You do not need to configure a Python, Node.js, or other application server for deployment. The GitHub Actions workflow uploads the repository files as a Pages artifact and deploys them.
-
----
-
-## Project structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── pages.yml       # GitHub Pages deployment workflow
+bag-detection-yolo26/
+│
+├── dataset/
+│   ├── train/
+│   ├── valid/
+│   └── test/
+│
 ├── models/
-│   ├── .gitkeep            # Keeps this folder in Git
-│   └── yolo26n.onnx        # Add the model here
-├── app.js                  # Model loading, inference, and UI logic
-├── index.html              # Application markup and import map
-├── style.css               # Responsive layout and visual styles
-├── LICENSE                 # GNU Affero General Public License v3.0
-└── README.md               # Bilingual documentation (English + Indonesian)
+│   └── best.pt
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   ├── uploads/
+│   └── results/
+│
+├── templates/
+│   ├── index.html
+│   ├── detection.html
+│   ├── result.html
+│   └── about.html
+│
+├── app.py
+├── train.py
+├── detect.py
+├── data.yaml
+├── requirements.txt
+└── README.md
 ```
 
-## Customize the starter
+## 11\. Cara Menggunakan Website
 
-The main settings are near the top of `app.js`:
+Langkah-langkah penggunaan website:
 
-```js
-const CONFIG = Object.freeze({
-  defaultModelPath: "models/yolo26n.onnx",
-  defaultConfidence: 0.25,
-  annotation: {
-    lineWidth: 3,
-    font: "600 14px Manrope, sans-serif",
-    labels: true,
-    keypoints: true,
-  },
-});
-```
+1. Jalankan aplikasi website melalui server Flask.
+2. Buka website menggunakan browser.
+3. Masuk ke halaman Detection.
+4. Klik tombol Upload Image.
+5. Pilih gambar yang berisi objek tas.
+6. Klik tombol Detect untuk memulai proses deteksi.
+7. Tunggu hingga sistem selesai memproses gambar.
+8. Lihat hasil deteksi berupa bounding box, nama kategori tas, dan confidence score.
 
-| You want to change… | Start here |
-|---|---|
-| Default model filename or folder | `CONFIG.defaultModelPath` in `app.js` |
-| Initial confidence threshold | `CONFIG.defaultConfidence` in `app.js` |
-| Box and label appearance | `CONFIG.annotation` in `app.js` |
-| Colors, spacing, and responsive layout | `style.css` |
-| Page title, headings, and interface text | `index.html` |
-| Detection list and displayed results | `updateDetections()` in `app.js` |
+Backpack Detection AI Template | Roboflow
 
-You can also load a different ONNX file from the interface. That file is used for the current browser session; it does not replace the repository's default model.
+Facebook Profile Picture Maker: Create 100% FREE PFP - AI Ease
 
-## Notes on browser support, privacy, and performance
+Voidsolution | Interactive AI Prototypes & Technology Demos - Voidsolution
 
-- Use a modern browser with JavaScript modules enabled.
-- Camera access requires permission from the user and a secure context (`https://` or `http://localhost`).
-- WebGPU availability depends on browser support, device hardware, drivers, and operating-system configuration. The inference package uses automatic device selection and can fall back to CPU/WASM.
-- Performance varies with the device, browser, model size, and input resolution. Start with YOLO26n when testing on student laptops or mobile devices.
-- The app does not send camera frames or selected images to an application backend. Inference runs in the browser. The browser still downloads the model and third-party runtime assets from the configured repository/CDN sources.
-- The `@ultralytics/yolo` package is imported from `esm.sh`. The ONNX Runtime Web assets are also fetched on first use and may be cached by the browser. An internet connection is therefore needed unless you configure and self-host all required assets.
-- Host the ONNX file in this repository or another CORS-enabled location. GitHub release asset URLs do not provide the CORS headers needed for browser-side model loading.
-- Keep the model path relative (for example, `models/yolo26n.onnx`). This works for GitHub Pages project sites that live below `/<repository>/`.
+## 12\. Batasan Proyek
 
-## Troubleshooting
+Beberapa batasan yang mungkin terdapat pada sistem:
 
-| Problem | Things to check |
-|---|---|
-| Model cannot be loaded / `404` | Confirm the file is named `yolo26n.onnx`, is inside `models/`, and has been pushed to GitHub. Check capitalization: paths are case-sensitive on GitHub Pages. |
-| The model loads locally but not on Pages | Check that `defaultModelPath` is relative and that the model file is included in the deployed repository. |
-| Browser says camera access is unavailable | Open the site over HTTPS or `localhost`, allow camera permission, and check that another app is not using the camera. |
-| WebGPU is unavailable | This can be normal on some browsers/devices. Automatic mode should use the CPU/WASM fallback; performance may be lower. |
-| The page is blank or the module fails | Check the browser developer console and internet connection. The page loads the inference package from `esm.sh`. |
-| Predictions are slow | Try YOLO26n, close other intensive browser tabs, and test a smaller image or a device with WebGPU support. |
-| Custom ONNX file fails | Confirm it is a compatible Ultralytics ONNX export and includes the metadata expected by the browser inference package. |
+1. Model hanya dapat mendeteksi kategori tas yang terdapat dalam dataset training.
+2. Akurasi deteksi bergantung pada kualitas dan jumlah dataset.
+3. Objek yang terlalu kecil atau tertutup sebagian dapat sulit dideteksi.
+4. Pencahayaan yang buruk dapat memengaruhi hasil deteksi.
+5. Objek yang memiliki bentuk atau warna mirip dapat menyebabkan kesalahan klasifikasi.
+6. Performa deteksi bergantung pada spesifikasi perangkat keras.
+7. Sistem belum tentu dapat mendeteksi objek secara real-time jika hanya menggunakan fitur upload gambar.
+8. Model belum tentu dapat bekerja optimal pada kondisi lingkungan yang berbeda dari dataset training.
 
-## Suggested student exercises
+## 13\. Pengembangan Selanjutnya
 
-1. Change the default confidence threshold and compare how the number of detections changes.
-2. Test the same image with two different YOLO26 model sizes and compare latency and detection quality.
-3. Train a custom model, export it to ONNX, and load it through the model picker.
-4. Customize the interface and add a project name, description, and attribution.
-5. Extend `updateDetections()` to display a task-specific output such as segmentation masks, pose keypoints, or oriented bounding boxes.
+Pengembangan yang dapat dilakukan pada proyek ini antara lain:
 
-## License and third-party components
+- Menambahkan lebih banyak kategori tas.
+- Mengembangkan fitur deteksi real-time menggunakan webcam.
+- Mengoptimalkan model agar lebih cepat dan ringan.
+- Mengembangkan website agar responsif pada perangkat mobile.
+- Menambahkan fitur penyimpanan riwayat deteksi.
+- Menambahkan fitur deteksi menggunakan video.
+- Mengintegrasikan sistem dengan CCTV untuk pemantauan otomatis.
+- Meningkatkan jumlah dan variasi dataset agar performa model lebih baik.
 
-This repository is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [`LICENSE`](./LICENSE) for the complete license text.
+# BAG DETECTION SYSTEM USING YOLO26
 
-The project uses the Ultralytics YOLO ecosystem. Ultralytics states that its YOLO code and trained models are offered under AGPL-3.0 by default, with an Enterprise license for use cases that need different terms. When using Ultralytics code or models, review the upstream licensing requirements and make sure the complete project is licensed and distributed accordingly. Do not assume that the community-hosted ONNX mirror changes the model's original license.
+Part 2: English Version
 
-Third-party components and services retain their own licenses and terms:
+## 1\. What Is This Project?
 
-- [Ultralytics licensing](https://www.ultralytics.com/license)
-- [Ultralytics browser inference package](https://github.com/ultralytics/inference/tree/main/web)
-- [ONNX](https://onnx.ai/)
-- [Google Fonts](https://fonts.google.com/) — Manrope and DM Mono
+The Bag Detection System Using YOLO26 is an Artificial Intelligence (AI) and Computer Vision project designed to automatically detect and recognize bag objects from images or videos.
 
-This documentation is provided for educational purposes and is not legal advice. If you plan to use the project in a commercial or closed-source product, review the relevant licenses and obtain professional advice where appropriate.
----
+This project uses the YOLO26 object detection algorithm. The model is trained using a dataset containing various types of bags so that it can identify objects and determine their locations in images or videos.
 
-<div align="center">
+The system is also integrated with a website as a user interface, allowing users to upload images and view detection results easily.
 
-**Made for learning, experimenting, and building with computer vision.**
+## 2\. Project Objectives
 
-[🇮🇩 Baca dalam Bahasa Indonesia](#bahasa-indonesia) · [Back to top](#yolo26-studio)
+The objectives of this project are:
 
-</div>
+1. To develop a bag detection system using the YOLO26 algorithm.
+2. To implement Computer Vision technology for automatic bag recognition.
+3. To classify different types of bags based on predefined categories.
+4. To identify bag locations using bounding boxes.
+5. To display the model's confidence score for each detection.
+6. To develop a user-friendly website for bag detection.
+7. To understand the implementation of Deep Learning in digital image processing.
 
----
+## 3\. Detection Categories
 
-<a id="bahasa-indonesia"></a>
+The system can be developed to detect several categories of bags.
 
-## 🇮🇩 Bahasa Indonesia
+Does Amazon Ship to the Czech Republic? (2026 Shipping Guide) | International Shopping Guides
 
-[🇬🇧 Read in English](#english) · [Kembali ke atas](#yolo26-studio)
+1\. Backpack
 
----
+A bag carried on the back using two shoulder straps.
 
-## Apa itu YOLO26 Studio?
+pink women's stylish bag of rectangular shapes
 
-YOLO26 Studio adalah proyek awal (*starter project*) untuk mempelajari dan membangun aplikasi computer vision berbasis browser menggunakan **Ultralytics YOLO26**. Template ini menyediakan antarmuka yang dapat dikustomisasi, alur pemuatan model ONNX, inferensi webcam, dan pengujian gambar.
+2\. Handbag
 
-Inferensi dijalankan langsung di browser pengguna. Proyek ini tidak memerlukan server Python, endpoint API, maupun backend inferensi khusus. Browser mengunduh model dan aset runtime, kemudian memproses frame kamera atau gambar yang dipilih secara lokal.
+A bag usually carried by hand or over the arm.
 
-> **Untuk siapa template ini?** Siswa, pengajar, dan developer yang membutuhkan fondasi praktis untuk bereksperimen dengan object detection dan mengembangkannya menjadi proyek computer vision sendiri.
+Leather Handbags For Women | Women's Handbags | Hotter UK
 
-## Teknologi yang digunakan
+3\. Shoulder Bag
 
-| Teknologi | Peran dalam proyek |
-|---|---|
-| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Keluarga model computer vision untuk inferensi |
-| [`@ultralytics/yolo`](https://github.com/ultralytics/inference/tree/main/web) | API browser untuk memuat model, menjalankan prediksi, dan menggambar anotasi |
-| [ONNX](https://onnx.ai/) | Format model yang dimuat oleh runtime inferensi browser |
-| WebGPU | Akselerasi perangkat keras jika didukung browser dan perangkat |
-| WebAssembly (WASM) / CPU | Jalur fallback jika WebGPU tidak tersedia |
-| HTML, CSS, JavaScript | Struktur aplikasi, styling, dan interaksi |
-| GitHub Pages + GitHub Actions | Hosting statis dan deployment otomatis |
+A bag carried using a strap over the shoulder.
 
-## Fitur
+Tekerlekli Bavul İmalatı & Üretimi | Creative Çanta® | Tekerlekli Bavul Üretimi
 
-| Fitur | Deskripsi |
-|---|---|
-| Inferensi webcam | Menjalankan prediksi dari aliran kamera secara langsung |
-| Pemilihan kamera | Memilih kamera depan atau belakang pada perangkat yang mendukung |
-| Pengujian gambar | Memilih gambar dari perangkat dan menjalankan satu prediksi |
-| Pemilih model ONNX | Memuat file `.onnx` lain untuk sesi browser saat ini |
-| Confidence threshold | Mengatur nilai minimum confidence untuk prediksi |
-| Anotasi visual | Menggambar bounding box, nama kelas, dan nilai confidence |
-| Panel deteksi | Melihat kelas yang terdeteksi beserta nilai confidence |
-| Indikator performa | Menampilkan waktu inferensi dan perkiraan FPS secara langsung |
-| Antarmuka responsif | Menyesuaikan tampilan untuk desktop, tablet, dan ponsel |
-| Deployment statis | Mempublikasikan proyek menggunakan GitHub Pages dan workflow Actions |
+4\. Suitcase
 
-Antarmuka saat ini terutama dirancang untuk **object detection**. Library browser mendukung tugas Ultralytics lainnya, tetapi panel hasil atau visualisasi khusus perlu ditambahkan pada UI.
+A large bag used for carrying belongings during travel.
 
----
+Note: These categories are examples. The actual detection categories depend on the dataset used during model training.
 
-## Memulai proyek
+## 4\. Main Features
 
-### 1. Buat repository milik Anda
+The main features of this system include:
 
-Ada dua cara umum untuk memulai. Pilih sesuai kebutuhan pengerjaan:
+- Image Upload: Allows users to upload images for detection.
+- Object Detection: Automatically detects bag objects.
+- Classification: Identifies the type of bag based on the trained model.
+- Bounding Box: Displays rectangular boxes around detected objects.
+- Confidence Score: Shows the model's confidence level for each detection.
+- Detection Results: Displays detected object names and the total number of objects.
+- User-Friendly Interface: Provides an easy-to-use website interface.
+- Real-Time Detection: Supports webcam or video detection if implemented.
 
-| Metode | Gunakan ketika… | Langkah |
-|---|---|---|
-| **Use this template** (disarankan untuk tugas) | Anda ingin proyek mandiri yang menggunakan template ini sebagai dasar | Buka repository di GitHub → pilih **Use this template** → **Create a new repository** → tentukan nama repository dan pemiliknya |
-| **Fork** | Anda ingin salinan yang terhubung ke repository asli, atau mungkin mengirimkan kontribusi kembali | Buka repository di GitHub → pilih **Fork** → pilih akun Anda dan buat fork |
+## 5\. Technologies Used
 
-Setelah repository dibuat, clone **repository milik Anda sendiri** ke komputer:
+| Technology | Function |
+| --- | --- |
+| Python | Main programming language |
+| YOLO26 | Object detection algorithm |
+| PyTorch | Deep Learning framework |
+| OpenCV | Image and video processing |
+| Ultralytics | YOLO model management, if supported by the installed version |
+| Flask | Website backend |
+| HTML | Website structure |
+| CSS | Website styling |
+| JavaScript | Website interaction |
+| NumPy | Numerical data processing |
+| Roboflow | Dataset management and annotation (optional) |
 
-```bash
-git clone https://github.com/<username-anda>/<nama-repository>.git
-cd <nama-repository>
-```
+## 6\. Project Workflow
 
-Ganti placeholder dengan username GitHub dan nama repository Anda. Anda juga dapat mengedit file langsung melalui antarmuka web GitHub, tetapi clone lokal biasanya lebih nyaman untuk pengembangan.
+The project workflow consists of the following stages:
 
-### 2. Tambahkan model YOLO26 ONNX
+1. Dataset Collection: Collect images containing different types of bags.
+2. Data Annotation: Label bag objects and create bounding boxes.
+3. Data Preprocessing: Resize images and split the dataset.
+4. Model Training: Train the YOLO26 model using the prepared dataset.
+5. Model Evaluation: Evaluate model performance using evaluation metrics.
+6. Model Deployment: Integrate the trained model into the website backend.
+7. Detection Results: Display detection results to users.
 
-Aplikasi mengharapkan model default berada pada lokasi berikut:
+## 7\. Dataset and Training Configuration
 
-```text
-models/yolo26n.onnx
-```
+### A. Dataset
 
-Buat folder `models/` jika belum tersedia, lalu letakkan file model di dalamnya.
+A dataset is a collection of images used to train the model to recognize different types of bags.
 
-**Unduh dari mirror komunitas:** [YOLO26n ONNX — unduh model](https://huggingface.co/prithivMLmods/YOLO26-ONNX/resolve/main/yolo26n/yolo26n.onnx)
+The dataset can be obtained from:
 
-Tautan tersebut mengarah ke salinan yang di-host oleh komunitas, bukan file yang di-host pada domain resmi Ultralytics. Periksa sumber dan checksum sebelum menggunakan atau mendistribusikan ulang file. Nilai SHA-256 yang dipublikasikan untuk mirror ini adalah:
+- Roboflow Universe.
+- Kaggle.
+- Custom image collection.
+- Public datasets with appropriate licenses.
 
-```text
-00e2d1062178fca312fee35cf5fc9b9c783b3e5c9675d48b84929f69ee391807
-```
+Each image must contain annotations, including bounding boxes and class labels.
 
-Verifikasi file yang diunduh jika Anda menggunakan mirror tersebut:
+### B. Dataset Splitting
 
-```bash
-sha256sum models/yolo26n.onnx
-```
+Example dataset distribution:
 
-Di Windows PowerShell atau Command Prompt:
+| Dataset | Percentage | Purpose |
+| --- | --- | --- |
+| Training | 70% | Model training |
+| Validation | 20% | Monitoring model performance |
+| Testing | 10% | Final model evaluation |
 
-```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
-```
+### C. Training Configuration
 
-Nama file yang diharapkan adalah **`yolo26n.onnx`**. Huruf `n` berarti *nano*, yaitu ukuran model yang ringan. Ultralytics juga menyediakan ukuran `s`, `m`, `l`, dan `x`. Ukuran atau varian task lain mungkin membutuhkan memori lebih besar dan memiliki karakteristik performa yang berbeda.
+Example training configuration:
 
-<details>
-<summary><strong>Ingin mengekspor model sendiri?</strong></summary>
+| Parameter | Example Value |
+| --- | --- |
+| Model | YOLO26n |
+| Epochs | 100 |
+| Image Size | 640 × 640 |
+| Batch Size | 16 |
+| Optimizer | Model default configuration |
+| Learning Rate | Model default configuration |
+| Dataset Format | YOLO |
+| Device | GPU / CPU |
 
-Ini adalah cara yang lebih mudah direproduksi: gunakan checkpoint YOLO26n resmi dan ekspor dengan Ultralytics.
+Example Python training code:
 
-Instal atau perbarui package Python:
-
-```bash
-python -m pip install --upgrade ultralytics
-```
-
-Ekspor checkpoint:
+python
 
 ```python
 from ultralytics import YOLO
 
+# Load YOLO26 model
 model = YOLO("yolo26n.pt")
-model.export(format="onnx")
+
+# Train the model
+results = model.train(
+    data="data.yaml",
+    epochs=100,
+    imgsz=640,
+    batch=16
+)
 ```
 
-Pindahkan file `yolo26n.onnx` yang dihasilkan ke folder `models/` pada repository. Untuk package inferensi browser saat ini, gunakan hasil ekspor Ultralytics yang kompatibel; dokumentasinya menyebutkan **Ultralytics 8.4.142 atau lebih baru** untuk metadata yang dibutuhkan runtime browser.
+Note: The model weight filename and YOLO26 support must be verified against the installed Ultralytics version. These parameters are examples, not actual training results.
 
-Referensi resmi:
+## 8\. Model Evaluation Results
 
-- [Dokumentasi model YOLO26](https://docs.ultralytics.com/models/yolo26/)
-- [Dokumentasi ekspor ONNX](https://docs.ultralytics.com/integrations/onnx)
-- [Dokumentasi inferensi browser Ultralytics](https://github.com/ultralytics/inference/tree/main/web)
+Model evaluation is performed to measure how accurately the system detects bag objects.
 
-</details>
+Example evaluation table:
 
-### 3. Jalankan proyek di komputer lokal
+| Metric | Example Result |
+| --- | --- |
+| Precision | 92% |
+| Recall | 89% |
+| mAP@50 | 94% |
+| mAP@50-95 | 78% |
+| Accuracy | Not mandatory |
 
-Akses kamera membutuhkan konteks aman: gunakan **`localhost`** atau **HTTPS**. Membuka `index.html` secara langsung melalui URL `file://` dapat membuat browser menolak akses kamera atau gagal memuat module dengan benar.
+Illustrative data These values are examples for report presentation only. Replace them with actual results obtained from model training and testing.
 
-Jika Python sudah terpasang, jalankan perintah berikut dari folder proyek:
+### Definition of Evaluation Metrics
 
-```bash
-python -m http.server 8000
-```
+- Precision: Measures how many objects predicted as positive are actually correct.
+- Recall: Measures the model's ability to detect all existing objects.
+- mAP@50: Measures the average detection performance at an IoU threshold of 0.50.
+- mAP@50-95: Measures average detection performance across IoU thresholds ranging from 0.50 to 0.95.
+- Accuracy: Measures the percentage of correct predictions among all predictions. It is not the primary standard metric for object detection.
 
-Buka alamat lokal ini di browser:
+## 9\. Website Implementation
 
-<http://localhost:8000>
+The website serves as an interface between users and the YOLO26 model.
 
-Anda juga dapat menggunakan ekstensi local development server pada editor kode, misalnya Live Server di Visual Studio Code.
+### Website Pages
 
-### 4. Publikasikan menggunakan GitHub Pages
+1. Home Page: Introduces the bag detection system.
+2. Detection Page: Allows users to upload images.
+3. Result Page: Displays object detection results.
+4. About Page: Provides information about the project.
 
-Repository ini sudah memiliki workflow berikut:
+### Implementation Process
+
+- Flask is used as the backend to receive uploaded images.
+- The YOLO26 model processes the uploaded images.
+- OpenCV assists with image processing.
+- Detection results are sent back to the frontend.
+- The website displays images with bounding boxes and confidence scores.
+
+## 10\. Project Structure
+
+Example project directory:
+
+text
 
 ```text
-.github/workflows/pages.yml
-```
-
-Ikuti langkah berikut pada **repository milik Anda**:
-
-1. Pastikan `models/yolo26n.onnx` tersedia dan semua file proyek sudah di-commit.
-2. Push perubahan ke branch `main`.
-3. Buka **Settings → Pages**.
-4. Pada bagian **Build and deployment**, atur **Source** menjadi **GitHub Actions**.
-5. Buka tab **Actions** dan periksa workflow **Deploy static site to GitHub Pages**.
-6. Setelah deployment berhasil, buka URL Pages yang ditampilkan pada ringkasan workflow atau **Settings → Pages**.
-
-URL situs biasanya berbentuk seperti ini:
-
-```text
-https://<username-anda>.github.io/<nama-repository>/
-```
-
-Ini adalah website statis. Anda tidak perlu mengatur server aplikasi Python, Node.js, atau server lainnya untuk deployment. Workflow GitHub Actions akan mengunggah file repository sebagai artifact Pages lalu melakukan deployment.
-
----
-
-## Struktur proyek
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── pages.yml       # Workflow deployment GitHub Pages
+bag-detection-yolo26/
+│
+├── dataset/
+│   ├── train/
+│   ├── valid/
+│   └── test/
+│
 ├── models/
-│   ├── .gitkeep            # Menjaga folder ini tetap ada di Git
-│   └── yolo26n.onnx        # Letakkan model di sini
-├── app.js                  # Pemuatan model, inferensi, dan logika UI
-├── index.html              # Markup aplikasi dan import map
-├── style.css               # Layout responsif dan gaya visual
-├── LICENSE                 # GNU Affero General Public License v3.0
-└── README.md               # Dokumentasi bilingual (English + Bahasa Indonesia)
+│   └── best.pt
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   ├── uploads/
+│   └── results/
+│
+├── templates/
+│   ├── index.html
+│   ├── detection.html
+│   ├── result.html
+│   └── about.html
+│
+├── app.py
+├── train.py
+├── detect.py
+├── data.yaml
+├── requirements.txt
+└── README.md
 ```
 
-## Kustomisasi template
+## 11\. How to Use the Website
 
-Pengaturan utama berada di bagian atas `app.js`:
+The following steps explain how to use the website:
 
-```js
-const CONFIG = Object.freeze({
-  defaultModelPath: "models/yolo26n.onnx",
-  defaultConfidence: 0.25,
-  annotation: {
-    lineWidth: 3,
-    font: "600 14px Manrope, sans-serif",
-    labels: true,
-    keypoints: true,
-  },
-});
-```
+1. Run the website application using the Flask server.
+2. Open the website in a browser.
+3. Navigate to the Detection page.
+4. Click the Upload Image button.
+5. Select an image containing a bag.
+6. Click the Detect button to start the detection process.
+7. Wait until the system finishes processing the image.
+8. View the detection results, including bounding boxes, bag categories, and confidence scores.
 
-| Yang ingin diubah | Mulai dari sini |
-|---|---|
-| Nama atau folder model default | `CONFIG.defaultModelPath` di `app.js` |
-| Confidence threshold awal | `CONFIG.defaultConfidence` di `app.js` |
-| Tampilan box dan label | `CONFIG.annotation` di `app.js` |
-| Warna, jarak, dan layout responsif | `style.css` |
-| Judul halaman, heading, dan teks UI | `index.html` |
-| Daftar deteksi dan hasil yang ditampilkan | `updateDetections()` di `app.js` |
+## 12\. Project Limitations
 
-Anda juga dapat memuat file ONNX lain melalui antarmuka. File tersebut hanya digunakan untuk sesi browser saat ini dan tidak menggantikan model default di repository.
+Some limitations of this system include:
 
-## Catatan kompatibilitas browser, privasi, dan performa
+1. The model can only detect bag categories included in the training dataset.
+2. Detection accuracy depends on dataset quality and quantity.
+3. Small or partially hidden objects may be difficult to detect.
+4. Poor lighting conditions may affect detection performance.
+5. Objects with similar shapes or colors may cause classification errors.
+6. Detection performance depends on hardware specifications.
+7. Real-time detection may not be available if the system only supports image uploads.
+8. The model may not perform optimally in environments different from the training dataset.
 
-- Gunakan browser modern yang mendukung JavaScript modules.
-- Akses kamera memerlukan izin pengguna dan konteks aman (`https://` atau `http://localhost`).
-- Ketersediaan WebGPU bergantung pada browser, perangkat keras, driver, dan sistem operasi. Package inferensi menggunakan pemilihan perangkat otomatis dan dapat beralih ke CPU/WASM.
-- Performa dipengaruhi perangkat, browser, ukuran model, dan resolusi input. Mulailah dengan YOLO26n saat menguji pada laptop siswa atau perangkat mobile.
-- Aplikasi tidak mengirim frame kamera atau gambar yang dipilih ke backend aplikasi. Inferensi berjalan di browser. Namun, browser tetap mengunduh model dan aset runtime pihak ketiga dari sumber repository/CDN yang dikonfigurasi.
-- Package `@ultralytics/yolo` diimpor dari `esm.sh`. Aset ONNX Runtime Web juga diunduh saat pertama kali digunakan dan dapat disimpan dalam cache browser. Koneksi internet diperlukan kecuali semua aset runtime dikonfigurasi dan di-host sendiri.
-- Host file ONNX di repository ini atau lokasi lain yang mendukung CORS. URL GitHub release asset tidak menyediakan header CORS yang diperlukan untuk pemuatan model dari browser.
-- Pertahankan path model dalam bentuk relatif (contoh: `models/yolo26n.onnx`). Ini berfungsi untuk GitHub Pages project site yang berada di bawah `/<repository>/`.
+## 13\. Future Development
 
-## Pemecahan masalah
+Possible future improvements include:
 
-| Masalah | Hal yang perlu diperiksa |
-|---|---|
-| Model gagal dimuat / `404` | Pastikan nama file `yolo26n.onnx`, berada di dalam folder `models/`, dan sudah di-push ke GitHub. Perhatikan huruf besar/kecil karena path GitHub Pages bersifat case-sensitive. |
-| Model berhasil dimuat lokal tetapi gagal di Pages | Pastikan `defaultModelPath` bersifat relatif dan file model ikut masuk ke repository yang di-deploy. |
-| Browser menyatakan kamera tidak tersedia | Buka situs menggunakan HTTPS atau `localhost`, izinkan akses kamera, dan periksa apakah kamera sedang dipakai aplikasi lain. |
-| WebGPU tidak tersedia | Ini normal pada beberapa browser/perangkat. Mode otomatis seharusnya menggunakan fallback CPU/WASM; performanya mungkin lebih rendah. |
-| Halaman kosong atau module gagal dimuat | Periksa browser developer console dan koneksi internet. Halaman memuat package inferensi dari `esm.sh`. |
-| Prediksi lambat | Coba YOLO26n, tutup tab browser yang berat, dan uji gambar yang lebih kecil atau perangkat dengan dukungan WebGPU. |
-| File ONNX kustom gagal dimuat | Pastikan file tersebut merupakan hasil ekspor Ultralytics ONNX yang kompatibel dan memuat metadata yang dibutuhkan package inferensi browser. |
+- Adding more bag categories.
+- Implementing real-time detection using a webcam.
+- Optimizing the model to improve speed and reduce computational requirements.
+- Making the website responsive for mobile devices.
+- Adding detection history storage.
+- Supporting video-based object detection.
+- Integrating the system with CCTV for automatic monitoring.
+- Increasing dataset size and diversity to improve model performance.
 
-## Ide latihan untuk siswa
+## Kesimpulan / Conclusion
 
-1. Ubah confidence threshold default dan bandingkan perubahan jumlah deteksi.
-2. Uji gambar yang sama dengan dua ukuran model YOLO26 berbeda, lalu bandingkan latency dan kualitas deteksi.
-3. Latih model kustom, ekspor ke ONNX, kemudian muat melalui model picker.
-4. Kustomisasi antarmuka dan tambahkan nama proyek, deskripsi, serta atribusi.
-5. Kembangkan `updateDetections()` untuk menampilkan output khusus task seperti segmentation mask, pose keypoints, atau oriented bounding boxes.
+Bahasa Indonesia:
 
-## Lisensi dan komponen pihak ketiga
+Proyek Sistem Deteksi Tas Menggunakan YOLO26 merupakan implementasi teknologi Artificial Intelligence dan Computer Vision untuk mendeteksi serta mengklasifikasikan berbagai jenis tas secara otomatis. Dengan mengintegrasikan model YOLO26 dan website berbasis Flask, sistem ini dapat membantu pengguna melakukan deteksi objek dengan mudah, cepat, dan praktis.
 
-Repository ini menggunakan lisensi **GNU Affero General Public License versi 3.0 (AGPL-3.0)**. Lihat file [`LICENSE`](./LICENSE) untuk teks lisensi lengkap.
+English:
 
-Proyek ini menggunakan ekosistem Ultralytics YOLO. Ultralytics menyatakan bahwa kode YOLO dan model terlatihnya menggunakan AGPL-3.0 secara default, dengan lisensi Enterprise untuk kebutuhan yang memerlukan ketentuan berbeda. Saat menggunakan kode atau model Ultralytics, tinjau persyaratan lisensi upstream dan pastikan seluruh proyek dilisensikan serta didistribusikan sesuai ketentuan tersebut. Mirror ONNX yang di-host komunitas tidak otomatis mengubah lisensi asli model.
+The Bag Detection System Using YOLO26 is an implementation of Artificial Intelligence and Computer Vision technologies to automatically detect and classify different types of bags. By integrating the YOLO26 model with a Flask-based website, this system enables users to perform object detection easily, quickly, and efficiently.
 
-Komponen dan layanan pihak ketiga tetap mengikuti lisensi dan ketentuannya masing-masing:
-
-- [Lisensi Ultralytics](https://www.ultralytics.com/license)
-- [Package inferensi browser Ultralytics](https://github.com/ultralytics/inference/tree/main/web)
-- [ONNX](https://onnx.ai/)
-- [Google Fonts](https://fonts.google.com/) — Manrope dan DM Mono
-
-Dokumentasi ini disediakan untuk tujuan pendidikan dan bukan nasihat hukum. Jika Anda berencana menggunakan proyek ini dalam produk komersial atau closed-source, periksa lisensi yang relevan dan minta saran profesional bila diperlukan.
-
----
-
-<div align="center">
-
-**Dibuat untuk belajar, bereksperimen, dan membangun dengan computer vision.**
-
-[🇬🇧 Baca dalam Bahasa Inggris](#english) · [Kembali ke atas](#yolo26-studio)
-
-</div>
+Saran untuk laporan atau tugas akhir: Pastikan hasil evaluasi, jumlah dataset, kategori kelas, dan konfigurasi training nantinya menggunakan data eksperimen yang benar-benar diperoleh. Dengan demikian, dokumentasi proyek dapat dipertanggungjawabkan secara akademis.
