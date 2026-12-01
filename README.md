@@ -29,31 +29,10 @@ Tujuan dari proyek ini adalah:
 
 Sistem dapat dikembangkan untuk mendeteksi beberapa kategori tas.
 
-Яндекс Маркет
-
 1. Backpack (Tas Ransel)
 
 Tas yang digunakan di punggung dan memiliki dua tali.
-
 pink women's stylish bag of rectangular shapes
-
-2. Handbag (Tas Tangan)
-
-Tas yang umumnya dibawa menggunakan tangan atau lengan.
-
-How To Keep Handbag On Shoulder: Effortless Tips For A Slip-Free Style
-
-3. Shoulder Bag (Tas Selempang Bahu)
-
-Tas yang digunakan dengan tali pada bagian bahu.
-
-Black travel suitcase
-
-4. Suitcase (Koper)
-
-Tas berukuran besar untuk membawa barang saat bepergian.
-
-Catatan: Kategori tersebut merupakan contoh rancangan kelas deteksi. Kategori sebenarnya harus disesuaikan dengan dataset yang digunakan untuk training.
 
 ## 4. Fitur Utama
 
@@ -87,11 +66,6 @@ Berikut teknologi yang dapat digunakan untuk membangun proyek ini.
 | Roboflow | Pengelolaan dan anotasi dataset (opsional) |
 
 10 Best AI Coding Languages in 2025: Python, Julia, Java & More
-
-Open Ecosystem
-
-【机器学习】图像处理与深度学习利器：OpenCV实战攻略全面解析-腾讯云开发者社区-腾讯云
-
 ## 6. Alur Kerja Proyek
 
 Alur kerja proyek terdiri dari beberapa tahapan berikut:
@@ -158,7 +132,7 @@ Contoh konfigurasi awal training:
 | Model | YOLO26n |
 | Epochs | 100 |
 | Image Size | 640 × 640 |
-| Batch Size | 16 |
+| Batch Size | 32 |
 | Optimizer | Sesuai konfigurasi model |
 | Learning Rate | Sesuai konfigurasi model |
 | Dataset Format | YOLO |
@@ -179,12 +153,8 @@ results = model.train(
     data="data.yaml",
     epochs=100,
     imgsz=640,
-    batch=16
+    batch=32
 )
-```
-
-Catatan: Nama bobot dan dukungan YOLO26 harus disesuaikan dengan versi paket Ultralytics yang digunakan. Konfigurasi di atas merupakan contoh, bukan hasil training aktual.
-
 ## 8\. Hasil Evaluasi Model
 
 Evaluasi dilakukan untuk mengetahui kemampuan model dalam mendeteksi objek tas secara akurat.
@@ -193,10 +163,10 @@ Contoh tabel hasil evaluasi yang dapat digunakan dalam laporan:
 
 | Metrik | Contoh Hasil |
 | --- | --- |
-| Precision | 92% |
-| Recall | 89% |
-| mAP@50 | 94% |
-| mAP@50-95 | 78% |
+| Precision | 68,80% |
+| Recall | 69,72% |
+| mAP@50 | 73,16% |
+| mAP@50-95 | 51,31% |
 | Accuracy | Tidak wajib digunakan |
 
 Data ilustrasi Angka di atas hanya contoh format penyajian hasil. Ganti dengan hasil evaluasi dari training dan testing yang sebenarnya.
@@ -212,8 +182,6 @@ Data ilustrasi Angka di atas hanya contoh format penyajian hasil. Ganti dengan h
 ## 9\. Implementasi Website
 
 Website digunakan sebagai media interaksi antara pengguna dengan model YOLO26.
-
-GoogleのUI生成AIツール「Stitch」を試してみた | DevelopersIO
 
 Building a Real-Time Object Detection and Tracking App with YOLOv8 and Streamlit: Part 2 | by Rampal Punia | Medium
 
@@ -320,8 +288,6 @@ Pengembangan yang dapat dilakukan pada proyek ini antara lain:
 
 # BAG DETECTION SYSTEM USING YOLO26
 
-Part 2: English Version
-
 ## 1\. What Is This Project?
 
 The Bag Detection System Using YOLO26 is an Artificial Intelligence (AI) and Computer Vision project designed to automatically detect and recognize bag objects from images or videos.
@@ -353,24 +319,6 @@ Does Amazon Ship to the Czech Republic? (2026 Shipping Guide) | International Sh
 A bag carried on the back using two shoulder straps.
 
 pink women's stylish bag of rectangular shapes
-
-2\. Handbag
-
-A bag usually carried by hand or over the arm.
-
-Leather Handbags For Women | Women's Handbags | Hotter UK
-
-3\. Shoulder Bag
-
-A bag carried using a strap over the shoulder.
-
-Tekerlekli Bavul İmalatı & Üretimi | Creative Çanta® | Tekerlekli Bavul Üretimi
-
-4\. Suitcase
-
-A large bag used for carrying belongings during travel.
-
-Note: These categories are examples. The actual detection categories depend on the dataset used during model training.
 
 ## 4\. Main Features
 
@@ -447,7 +395,7 @@ Example training configuration:
 | Model | YOLO26n |
 | Epochs | 100 |
 | Image Size | 640 × 640 |
-| Batch Size | 16 |
+| Batch Size | 32 |
 | Optimizer | Model default configuration |
 | Learning Rate | Model default configuration |
 | Dataset Format | YOLO |
@@ -468,7 +416,7 @@ results = model.train(
     data="data.yaml",
     epochs=100,
     imgsz=640,
-    batch=16
+    batch=32
 )
 ```
 
@@ -482,10 +430,10 @@ Example evaluation table:
 
 | Metric | Example Result |
 | --- | --- |
-| Precision | 92% |
-| Recall | 89% |
-| mAP@50 | 94% |
-| mAP@50-95 | 78% |
+| Precision | 68,80% |
+| Recall | 69,72% |
+| mAP@50 | 73,16% |
+| mAP@50-95 | 51,31% |
 | Accuracy | Not mandatory |
 
 Illustrative data These values are examples for report presentation only. Replace them with actual results obtained from model training and testing.
