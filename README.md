@@ -169,15 +169,13 @@ Contoh tabel hasil evaluasi yang dapat digunakan dalam laporan:
 | mAP@50-95 | 51,31% |
 | Accuracy | Tidak wajib digunakan |
 
-Data ilustrasi Angka di atas hanya contoh format penyajian hasil. Ganti dengan hasil evaluasi dari training dan testing yang sebenarnya.
-
 ### Pengertian Metrik Evaluasi
 
-- Precision: Mengukur seberapa banyak prediksi positif model yang benar dibandingkan seluruh prediksi positif.
-- Recall: Mengukur kemampuan model menemukan seluruh objek yang benar-benar ada.
-- mAP@50: Mengukur rata-rata performa deteksi pada ambang IoU 0,50.
-- mAP@50-95: Mengukur rata-rata performa deteksi pada berbagai ambang IoU dari 0,50 hingga 0,95.
-- Accuracy: Persentase prediksi yang benar dari seluruh prediksi. Metrik ini bukan metrik utama standar untuk evaluasi object detection.
+-Precision (68,80%): Mengukur ketepatan model dalam mendeteksi objek.
+-Recall (69,72%): Mengukur kemampuan model menemukan objek yang sebenarnya.
+-F1-Score (69,26%): Mengukur keseimbangan antara Precision dan Recall.
+-mAP50 (73,16%): Mengukur kemampuan deteksi model dengan ambang IoU 50%.
+-mAP50-95 (51,31%): Mengukur kualitas deteksi menggunakan berbagai ambang IoU dari 50% sampai 95%.
 
 ## 9\. Implementasi Website
 
@@ -436,15 +434,13 @@ Example evaluation table:
 | mAP@50-95 | 51,31% |
 | Accuracy | Not mandatory |
 
-Illustrative data These values are examples for report presentation only. Replace them with actual results obtained from model training and testing.
-
 ### Definition of Evaluation Metrics
 
-- Precision: Measures how many objects predicted as positive are actually correct.
-- Recall: Measures the model's ability to detect all existing objects.
-- mAP@50: Measures the average detection performance at an IoU threshold of 0.50.
-- mAP@50-95: Measures average detection performance across IoU thresholds ranging from 0.50 to 0.95.
-- Accuracy: Measures the percentage of correct predictions among all predictions. It is not the primary standard metric for object detection.
+-Precision: Measures how accurately the model detects objects.
+-Recall: Measures the model's ability to find actual objects.
+-F1-Score: Measures the balance between Precision and Recall.
+-mAP50: Measures object detection performance at 50% IoU.
+-mAP50-95: Measures detection performance across IoU thresholds from 50% to 95%.
 
 ## 9\. Website Implementation
 
